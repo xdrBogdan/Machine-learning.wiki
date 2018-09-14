@@ -38,3 +38,11 @@ history = model.fit(X_train, Y_train,
           )
 * Result: loss: 0.7077 - acc: 0.5025
 `
+
+# Try to:
+* modify number of layers
+* modify filters size
+* modify flatten layers
+* change loss function
+* change optimizer
+
