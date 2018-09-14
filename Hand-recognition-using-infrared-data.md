@@ -5,41 +5,36 @@
 
 ## Cross validation attempts
 ### Attempt 1 
-`_________________________________________________________________
-Layer (type)                 Output Shape              Param #   
-=================================================================
-conv2d_1 (Conv2D)            (None, 248, 248, 32)      320       
-_________________________________________________________________
-activation_1 (Activation)    (None, 248, 248, 32)      0         
-_________________________________________________________________
-max_pooling2d_1 (MaxPooling2 (None, 124, 124, 32)      0         
-_________________________________________________________________
-conv2d_2 (Conv2D)            (None, 122, 122, 32)      9248      
-_________________________________________________________________
-activation_2 (Activation)    (None, 122, 122, 32)      0         
-_________________________________________________________________
-max_pooling2d_2 (MaxPooling2 (None, 61, 61, 32)        0         
-_________________________________________________________________
-conv2d_3 (Conv2D)            (None, 59, 59, 64)        18496     
-_________________________________________________________________
-activation_3 (Activation)    (None, 59, 59, 64)        0         
-_________________________________________________________________
-max_pooling2d_3 (MaxPooling2 (None, 29, 29, 64)        0         
-_________________________________________________________________
-flatten_1 (Flatten)          (None, 53824)             0         
-_________________________________________________________________
-dense_1 (Dense)              (None, 64)                3444800   
-_________________________________________________________________
-activation_4 (Activation)    (None, 64)                0         
-_________________________________________________________________
-dropout_1 (Dropout)          (None, 64)                0         
-_________________________________________________________________
-dense_2 (Dense)              (None, 2)                 130       
-_________________________________________________________________
-activation_5 (Activation)    (None, 2)                 0         
-=================================================================
-Total params: 3,472,994
-Trainable params: 3,472,994
-Non-trainable params: 0
-_________________________________________________________________
-** loss: 0.7077 - acc: 0.5025`**
+`model = Sequential()
+model.add(Conv2D(32, (3, 3), input_shape=(250, 250, 1))                                                                                                                                     )
+model.add(Activation('relu'))
+model.add(MaxPooling2D(pool_size=(2, 2)))
+
+model.add(Conv2D(32, (3, 3)))
+model.add(Activation('relu'))
+model.add(MaxPooling2D(pool_size=(2, 2)))
+
+model.add(Conv2D(64, (3, 3)))
+model.add(Activation('relu'))
+model.add(MaxPooling2D(pool_size=(2, 2)))
+
+model.add(Flatten())
+model.add(Dense(64))
+model.add(Activation('relu'))
+model.add(Dropout(0.5))
+model.add(Dense(2))
+model.add(Activation('softmax'))
+
+model.compile(loss='categorical_crossentropy',
+              optimizer='rmsprop',
+              metrics=['accuracy'])
+
+history = model.fit(X_train, Y_train,
+          batch_size=8,
+          epochs=1,
+          verbose=1,
+          #validation_data=(X_test, Y_test),
+          shuffle=True
+          )
+* Result: loss: 0.7077 - acc: 0.5025
+`
